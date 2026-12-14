@@ -1,5 +1,13 @@
+
 terraform {
   required_version = ">= 1.9.0"
+
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    namespace     = "assia624-dev"
+    config_path   = "~/.kube/config"
+    config_context = "assia624-dev/api-rm3-7wse-p1-openshiftapps-com:6443/assia624"
+  }
 
   required_providers {
     kubernetes = {
@@ -31,18 +39,4 @@ resource "kubernetes_config_map" "app_config" {
     APP_NAME    = "fastapi-starter"
     ENVIRONMENT = "production"
   }
-
 }
-backend "kubernetes" {
-    secret_suffix = "fastapi-state"
-    config_path   = "~/.kube/config"
-  }
-
-  required_providers {
-    kubernetes = {
-      source  = "hashicorp/kubernetes"
-      version = "~> 2.33"
-    }
-}
-
-  
