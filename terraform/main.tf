@@ -11,7 +11,7 @@ terraform {
 
 provider "kubernetes" {
   config_path    = "~/.kube/config"
-  config_context = "assia624-context"
+  config_context = "assia624-dev/api-rm3-7wse-p1-openshiftapps-com:6443/assia624"
   insecure       = true
 }
 
