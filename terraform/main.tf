@@ -31,4 +31,18 @@ resource "kubernetes_config_map" "app_config" {
     APP_NAME    = "fastapi-starter"
     ENVIRONMENT = "production"
   }
+
 }
+backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    config_path   = "~/.kube/config"
+  }
+
+  required_providers {
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 2.33"
+    }
+}
+
+  
